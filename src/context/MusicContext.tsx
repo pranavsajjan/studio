@@ -18,6 +18,8 @@ interface MusicContextType {
   duration: number;
   currentTime: number;
   seek: (time: number) => void;
+  uploadedSongs: Song[];
+  addUploadedSong: (song: Song) => void;
 }
 
 const MusicContext = createContext<MusicContextType | undefined>(undefined);
@@ -29,6 +31,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [uploadedSongs, setUploadedSongs] = useState<Song[]>([]);
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -117,6 +120,10 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const addUploadedSong = (song: Song) => {
+    setUploadedSongs(prev => [song, ...prev]);
+  };
+
   return (
     <MusicContext.Provider value={{
       currentSong,
@@ -131,7 +138,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       setProgress: seek,
       duration,
       currentTime,
-      seek
+      seek,
+      uploadedSongs,
+      addUploadedSong
     }}>
       {children}
     </MusicContext.Provider>

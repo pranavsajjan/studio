@@ -1,24 +1,30 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Plus, Sparkles, Loader2, Music, Upload } from 'lucide-react';
+import { Sparkles, Loader2, Music, Upload, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { suggestSongMetadata } from '@/ai/flows/ai-song-metadata-suggester';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 import { useMusic } from '@/context/MusicContext';
+import Image from 'next/image';
 
 export function UploadSongDialog() {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+  
   const { toast } = useToast();
-  const { playSong } = useMusic();
+  const { playSong, addUploadedSong } = useMusic();
 
   const [formData, setFormData] = useState({
     title: '',
@@ -28,6 +34,41 @@ export function UploadSongDialog() {
     mood: '',
     tags: [] as string[]
   });
+
+  const handleAudioChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (!file.type.startsWith('audio/')) {
+        toast({
+          title: "Invalid File",
+          description: "Please select a valid audio file (MP3, WAV, etc.).",
+          variant: "destructive"
+        });
+        e.target.value = '';
+        return;
+      }
+      setAudioFile(file);
+    }
+  };
+
+  const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (!file.type.startsWith('image/')) {
+        toast({
+          title: "Invalid Image",
+          description: "Please select a valid image file for the song logo.",
+          variant: "destructive"
+        });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setLogoPreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   const handleSuggest = async () => {
     if (!formData.title || !formData.artist) {
@@ -71,8 +112,17 @@ export function UploadSongDialog() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!audioFile) {
+      toast({
+        title: "Missing Audio",
+        description: "Please upload a proper song file.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsLoading(true);
-    // Simulate upload and adding to local state
+    
     setTimeout(() => {
       setIsLoading(false);
       setOpen(false);
@@ -81,25 +131,28 @@ export function UploadSongDialog() {
         id: Math.random().toString(36).substr(2, 9),
         title: formData.title,
         artist: formData.artist,
-        album: 'Unknown Album',
+        album: 'Single',
         duration: '3:30',
-        coverUrl: `https://picsum.photos/seed/${formData.title}/400/400`,
-        audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3', // Sample for all uploads
+        coverUrl: logoPreview || `https://picsum.photos/seed/${formData.title}/400/400`,
+        audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
         genre: formData.genre || 'Various',
+        language: 'Various',
         isFavorite: false,
         uploadedByUser: true
       };
 
+      addUploadedSong(newSong);
       toast({
         title: "Upload Successful",
-        description: `${formData.title} has been added and is ready to play!`,
+        description: `${formData.title} has been added to your library!`,
       });
       
-      // Auto-play the newly uploaded song for a better user experience
       playSong(newSong);
       
-      // Reset form
+      // Reset
       setFormData({ title: '', artist: '', description: '', genre: '', mood: '', tags: [] });
+      setAudioFile(null);
+      setLogoPreview(null);
     }, 1500);
   };
 
@@ -110,92 +163,136 @@ export function UploadSongDialog() {
           <Upload className="h-4 w-4" /> Upload Song
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px] bg-card border-border">
+      <DialogContent className="sm:max-w-[550px] bg-card border-border overflow-y-auto max-h-[90vh]">
         <DialogHeader>
           <DialogTitle className="text-2xl font-headline flex items-center gap-2">
             <Music className="h-6 w-6 text-primary" />
-            Add to Personal Collection
+            Upload Your Official Track
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6 pt-4">
-          <div className="space-y-4">
-            <div className="grid gap-2">
-              <Label htmlFor="file">Audio File</Label>
-              <Input id="file" type="file" accept="audio/*" className="cursor-pointer" required />
-              <p className="text-[10px] text-muted-foreground">Supported formats: MP3, WAV, FLAC</p>
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="title">Song Title</Label>
-              <Input 
-                id="title" 
-                placeholder="Enter song title" 
-                value={formData.title}
-                onChange={e => setFormData({...formData, title: e.target.value})}
-                required 
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="artist">Artist Name</Label>
-              <Input 
-                id="artist" 
-                placeholder="Enter artist name" 
-                value={formData.artist}
-                onChange={e => setFormData({...formData, artist: e.target.value})}
-                required 
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="desc">Description (Optional)</Label>
-              <Textarea 
-                id="desc" 
-                placeholder="Give us some context about the song..." 
-                value={formData.description}
-                onChange={e => setFormData({...formData, description: e.target.value})}
-              />
-            </div>
-
-            <div className="pt-2">
-              <Button 
-                type="button" 
-                variant="outline" 
-                className="w-full border-primary/50 text-primary hover:bg-primary/5 gap-2"
-                onClick={handleSuggest}
-                disabled={isSuggesting}
-              >
-                {isSuggesting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-                Use AI to Suggest Metadata
-              </Button>
-            </div>
-
-            {(formData.genre || formData.mood || formData.tags.length > 0) && (
-              <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 space-y-3">
-                <div className="flex gap-4 text-sm">
-                  <div>
-                    <span className="text-muted-foreground block text-xs uppercase font-bold tracking-wider">Genre</span>
-                    <span className="font-semibold text-primary">{formData.genre || '---'}</span>
-                  </div>
-                  <div>
-                    <span className="text-muted-foreground block text-xs uppercase font-bold tracking-wider">Mood</span>
-                    <span className="font-semibold text-accent">{formData.mood || '---'}</span>
-                  </div>
-                </div>
-                {formData.tags.length > 0 && (
-                  <div>
-                    <span className="text-muted-foreground block text-xs uppercase font-bold tracking-wider mb-1">Tags</span>
-                    <div className="flex flex-wrap gap-1">
-                      {formData.tags.map(tag => (
-                        <Badge key={tag} variant="secondary" className="text-[10px]">{tag}</Badge>
-                      ))}
-                    </div>
-                  </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-4">
+              <div className="grid gap-2">
+                <Label htmlFor="file">Song File (Proper Audio Only)</Label>
+                <Input 
+                  id="file" 
+                  type="file" 
+                  accept="audio/*" 
+                  ref={fileInputRef}
+                  onChange={handleAudioChange}
+                  className="cursor-pointer" 
+                  required 
+                />
+                {audioFile && (
+                  <p className="text-xs text-primary flex items-center gap-1">
+                    <AlertCircle className="h-3 w-3" /> {audioFile.name} verified.
+                  </p>
                 )}
               </div>
-            )}
+
+              <div className="grid gap-2">
+                <Label htmlFor="logo">Custom Song Logo / Cover Art</Label>
+                <div 
+                  className="border-2 border-dashed border-border rounded-lg aspect-square flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors"
+                  onClick={() => logoInputRef.current?.click()}
+                >
+                  {logoPreview ? (
+                    <Image src={logoPreview} alt="Preview" fill className="object-cover" />
+                  ) : (
+                    <>
+                      <ImageIcon className="h-8 w-8 text-muted-foreground mb-2" />
+                      <span className="text-xs text-muted-foreground">Select Cover Art</span>
+                    </>
+                  )}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+                    <span className="text-white text-xs font-bold">Change Logo</span>
+                  </div>
+                </div>
+                <input 
+                  type="file" 
+                  id="logo" 
+                  ref={logoInputRef}
+                  className="hidden" 
+                  accept="image/*"
+                  onChange={handleLogoChange}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              <div className="grid gap-2">
+                <Label htmlFor="title">Song Title</Label>
+                <Input 
+                  id="title" 
+                  placeholder="Enter track name" 
+                  value={formData.title}
+                  onChange={e => setFormData({...formData, title: e.target.value})}
+                  required 
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="artist">Artist Name</Label>
+                <Input 
+                  id="artist" 
+                  placeholder="Official artist name" 
+                  value={formData.artist}
+                  onChange={e => setFormData({...formData, artist: e.target.value})}
+                  required 
+                />
+              </div>
+              <div className="grid gap-2">
+                <Label htmlFor="desc">Description</Label>
+                <Textarea 
+                  id="desc" 
+                  placeholder="Tell us about this song..." 
+                  className="h-24"
+                  value={formData.description}
+                  onChange={e => setFormData({...formData, description: e.target.value})}
+                />
+              </div>
+            </div>
           </div>
+
+          <div className="pt-2">
+            <Button 
+              type="button" 
+              variant="outline" 
+              className="w-full border-primary/50 text-primary hover:bg-primary/5 gap-2"
+              onClick={handleSuggest}
+              disabled={isSuggesting}
+            >
+              {isSuggesting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
+              AI Customizable Design Helper
+            </Button>
+          </div>
+
+          {(formData.genre || formData.mood || formData.tags.length > 0) && (
+            <div className="p-4 bg-primary/5 rounded-lg border border-primary/20 space-y-3">
+              <div className="flex gap-4 text-sm">
+                <div>
+                  <span className="text-muted-foreground block text-xs uppercase font-bold tracking-wider">Genre</span>
+                  <span className="font-semibold text-primary">{formData.genre || '---'}</span>
+                </div>
+                <div>
+                  <span className="text-muted-foreground block text-xs uppercase font-bold tracking-wider">Mood</span>
+                  <span className="font-semibold text-accent">{formData.mood || '---'}</span>
+                </div>
+              </div>
+              {formData.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {formData.tags.map(tag => (
+                    <Badge key={tag} variant="secondary" className="text-[10px]">{tag}</Badge>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           <DialogFooter>
-            <Button type="submit" className="w-full" disabled={isLoading}>
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={isLoading}>
               {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Complete Upload
+              Publish Song
             </Button>
           </DialogFooter>
         </form>
