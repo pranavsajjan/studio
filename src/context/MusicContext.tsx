@@ -1,11 +1,13 @@
+
 "use client";
 
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
-import { Song, Artist, MOCK_SONGS, MOCK_ARTISTS } from '@/lib/mock-data';
+import { Song, MOCK_SONGS } from '@/lib/mock-data';
 
 interface MusicContextType {
   currentSong: Song | null;
   isPlaying: boolean;
+  isLoading: boolean;
   playSong: (song: Song) => void;
   pauseSong: () => void;
   resumeSong: () => void;
@@ -28,6 +30,7 @@ const MusicContext = createContext<MusicContextType | undefined>(undefined);
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [currentSong, setCurrentSong] = useState<Song | null>(MOCK_SONGS[0]);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [volume, setVolume] = useState(0.7);
   const [progress, setProgress] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -53,6 +56,20 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
     const handleLoadedMetadata = () => {
       setDuration(audio.duration);
+      setIsLoading(false);
+    };
+
+    const handleWaiting = () => {
+      setIsLoading(true);
+    };
+
+    const handlePlaying = () => {
+      setIsLoading(false);
+      setIsPlaying(true);
+    };
+
+    const handlePause = () => {
+      setIsPlaying(false);
     };
 
     const handleEnded = () => {
@@ -61,14 +78,28 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(0);
     };
 
+    const handleError = (e: any) => {
+      console.error("Audio playback error:", e);
+      setIsLoading(false);
+      setIsPlaying(false);
+    };
+
     audio.addEventListener('timeupdate', updateProgress);
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
     audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('waiting', handleWaiting);
+    audio.addEventListener('playing', handlePlaying);
+    audio.addEventListener('pause', handlePause);
+    audio.addEventListener('error', handleError);
 
     return () => {
       audio.removeEventListener('timeupdate', updateProgress);
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
       audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('waiting', handleWaiting);
+      audio.removeEventListener('playing', handlePlaying);
+      audio.removeEventListener('pause', handlePause);
+      audio.removeEventListener('error', handleError);
     };
   }, []);
 
@@ -80,14 +111,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   const playSong = (song: Song) => {
     if (audioRef.current) {
-      if (currentSong?.id === song.id && !isPlaying) {
-        audioRef.current.play();
-      } else if (currentSong?.id !== song.id) {
+      if (currentSong?.id === song.id) {
+        if (!isPlaying) {
+          audioRef.current.play().catch(console.error);
+        }
+      } else {
+        setIsLoading(true);
         audioRef.current.src = song.audioUrl;
-        audioRef.current.play();
+        audioRef.current.load();
+        audioRef.current.play().catch(console.error);
         setCurrentSong(song);
       }
-      setIsPlaying(true);
     }
   };
 
@@ -100,8 +134,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
 
   const resumeSong = () => {
     if (audioRef.current && currentSong) {
-      audioRef.current.play();
-      setIsPlaying(true);
+      audioRef.current.play().catch(console.error);
     }
   };
 
@@ -142,6 +175,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     <MusicContext.Provider value={{
       currentSong,
       isPlaying,
+      isLoading,
       playSong,
       pauseSong,
       resumeSong,

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart, Type } from 'lucide-react';
+import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart, Type, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -15,6 +15,7 @@ export function MusicPlayer() {
   const { 
     currentSong, 
     isPlaying, 
+    isLoading,
     togglePlay, 
     volume, 
     setVolume, 
@@ -83,8 +84,15 @@ export function MusicPlayer() {
             onClick={togglePlay}
             size="icon" 
             className="h-10 w-10 rounded-full bg-foreground text-background hover:scale-110 transition-transform shadow-md"
+            disabled={isLoading}
           >
-            {isPlaying ? <Pause className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current ml-0.5" />}
+            {isLoading ? (
+              <Loader2 className="h-5 w-5 animate-spin" />
+            ) : isPlaying ? (
+              <Pause className="h-5 w-5 fill-current" />
+            ) : (
+              <Play className="h-5 w-5 fill-current ml-0.5" />
+            )}
           </Button>
           <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground">
             <SkipForward className="h-5 w-5 fill-current" />

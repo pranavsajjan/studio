@@ -24,7 +24,7 @@ export interface Artist {
   region?: string;
 }
 
-// Global Song List - Expanded with Official Tracks
+// Global Song List - Deep Library with Official Tracks
 export const MOCK_SONGS: Song[] = [
   // English / Global Hits
   { 
@@ -89,6 +89,18 @@ export const MOCK_SONGS: Song[] = [
     language: 'English',
     isFavorite: true
   },
+  { 
+    id: 'e6', 
+    title: 'Die For You', 
+    artist: 'The Weeknd', 
+    album: 'Starboy', 
+    duration: '4:20', 
+    coverUrl: 'https://picsum.photos/seed/die/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
+    genre: 'R&B', 
+    language: 'English',
+    isFavorite: false
+  },
 
   // Hindi / Bollywood Official Tracks
   { 
@@ -140,6 +152,18 @@ export const MOCK_SONGS: Song[] = [
     language: 'Hindi',
     isFavorite: false
   },
+  { 
+    id: 'h5', 
+    title: 'Heeriye', 
+    artist: 'Arijit Singh', 
+    album: 'Single', 
+    duration: '3:15', 
+    coverUrl: 'https://picsum.photos/seed/heeriye/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    genre: 'Pop', 
+    language: 'Hindi',
+    isFavorite: true
+  },
 
   // Kannada Official Tracks
   { 
@@ -174,6 +198,18 @@ export const MOCK_SONGS: Song[] = [
     duration: '4:10', 
     coverUrl: 'https://picsum.photos/seed/yava/400/400', 
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: false
+  },
+  { 
+    id: 'k4', 
+    title: 'Open Hair', 
+    artist: 'Vijay Prakash', 
+    album: 'Single', 
+    duration: '3:20', 
+    coverUrl: 'https://picsum.photos/seed/open/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
     genre: 'Sandalwood', 
     language: 'Kannada',
     isFavorite: false
@@ -215,6 +251,18 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Kollywood', 
     language: 'Tamil',
     isFavorite: false
+  },
+  { 
+    id: 't4', 
+    title: 'Badass', 
+    artist: 'Anirudh Ravichander', 
+    album: 'Leo', 
+    duration: '3:50', 
+    coverUrl: 'https://picsum.photos/seed/badass/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-19.mp3',
+    genre: 'Kollywood', 
+    language: 'Tamil',
+    isFavorite: true
   }
 ];
 
@@ -235,7 +283,7 @@ const generateArtists = () => {
   
   for (let i = 1; i <= 400; i++) {
     const region = regions[i % regions.length];
-    const followerBase = (i * 13) % 45 + 5; 
+    const followerBase = ((i * 13) % 45 + 5); 
     extended.push({
       id: `gen_${i}`,
       name: `${names[i % names.length]} Artist ${i}`,
