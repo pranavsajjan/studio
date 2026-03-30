@@ -21,7 +21,7 @@ export default function HomePage() {
       <section>
         <h1 className="text-4xl font-headline font-bold mb-8 text-foreground">{greeting}</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MOCK_SONGS.slice(0, 6).map((song) => {
+          {MOCK_SONGS.map((song) => {
             const isActive = currentSong?.id === song.id && isPlaying;
             return (
               <div 
@@ -54,7 +54,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Global Artists - Showcasing the World */}
+      {/* Global Artists - Unlimited View Capacity */}
       <section>
         <div className="flex items-center justify-between mb-8">
           <div className="space-y-1">
@@ -66,7 +66,7 @@ export default function HomePage() {
           </Button>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {MOCK_ARTISTS.slice(0, 12).map((artist) => (
+          {MOCK_ARTISTS.map((artist) => (
             <div key={artist.id} className="flex flex-col items-center p-4 bg-secondary/10 rounded-2xl hover:bg-secondary/20 transition-all group cursor-pointer border border-transparent hover:border-border/50">
               <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full overflow-hidden shadow-2xl mb-4 border-4 border-background group-hover:border-primary/20 transition-all">
                 <Image src={artist.imageUrl} alt={artist.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />

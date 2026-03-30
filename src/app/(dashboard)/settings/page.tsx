@@ -1,4 +1,3 @@
-
 "use client";
 
 import { UploadSongDialog } from '@/components/upload-song-dialog';
@@ -7,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Edit2, Trash2, Shield, User, Bell, LogOut, Download, Smartphone, CheckCircle } from 'lucide-react';
+import { Edit2, Trash2, Shield, User, Bell, LogOut, Download, Smartphone, CheckCircle, Infinity } from 'lucide-react';
 import { useMusic } from '@/context/MusicContext';
 import { Badge } from '@/components/ui/badge';
 
@@ -69,6 +68,27 @@ export default function SettingsPage() {
         </div>
       </div>
 
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Card className="bg-accent/5 border-accent/20">
+          <CardContent className="p-6 flex items-center gap-4">
+            <Infinity className="h-10 w-10 text-accent" />
+            <div>
+              <p className="text-xs font-black uppercase text-accent tracking-tighter">Unlimited Uploads</p>
+              <p className="text-sm text-muted-foreground">Publish as many tracks as you want with no file limits.</p>
+            </div>
+          </CardContent>
+        </Card>
+        <Card className="bg-primary/5 border-primary/20">
+          <CardContent className="p-6 flex items-center gap-4">
+            <Infinity className="h-10 w-10 text-primary" />
+            <div>
+              <p className="text-xs font-black uppercase text-primary tracking-tighter">Unlimited Viewing</p>
+              <p className="text-sm text-muted-foreground">Browse through 60,000+ tracks without any restrictions.</p>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       <Tabs defaultValue="uploads" className="w-full">
         <TabsList className="bg-secondary/50 p-1">
           <TabsTrigger value="uploads" className="data-[state=active]:bg-background">My Official Uploads</TabsTrigger>
@@ -81,7 +101,7 @@ export default function SettingsPage() {
             <CardHeader className="flex flex-row items-center justify-between">
               <div>
                 <CardTitle className="font-headline">Your Published Music</CardTitle>
-                <CardDescription>Manage your verified tracks and official releases.</CardDescription>
+                <CardDescription>Manage your verified tracks and official releases with unlimited capacity.</CardDescription>
               </div>
               <UploadSongDialog />
             </CardHeader>

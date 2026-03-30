@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe } from 'lucide-react';
+import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe, Infinity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function SidebarNav() {
@@ -70,9 +70,12 @@ export function SidebarNav() {
 
       <div className="p-6">
         <div className="bg-gradient-to-br from-primary/20 to-accent/10 rounded-2xl p-6 border border-primary/20 shadow-xl">
-          <Globe className="h-6 w-6 text-primary mb-3" />
-          <p className="text-xs font-black text-primary mb-2 uppercase">Worldwide Access</p>
-          <p className="text-[10px] text-muted-foreground leading-relaxed">Streaming over 60,000+ tracks from global artists. Unlimited uploads enabled.</p>
+          <div className="flex items-center gap-2 mb-3">
+            <Globe className="h-6 w-6 text-primary" />
+            <Infinity className="h-5 w-5 text-accent" />
+          </div>
+          <p className="text-xs font-black text-primary mb-2 uppercase tracking-tighter">Unlimited Global Access</p>
+          <p className="text-[10px] text-muted-foreground leading-relaxed">Streaming over 60,000+ tracks from global artists. Unlimited uploads and viewing capacity enabled.</p>
         </div>
       </div>
     </div>
