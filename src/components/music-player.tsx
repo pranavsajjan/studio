@@ -1,11 +1,13 @@
-
 "use client";
 
-import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart } from 'lucide-react';
+import { useState } from 'react';
+import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart, Type, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 export function MusicPlayer() {
   const { 
@@ -30,7 +32,7 @@ export function MusicPlayer() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-24 bg-background/95 backdrop-blur-md border-t border-border flex items-center px-4 z-[100]">
+    <div className="fixed bottom-0 left-0 right-0 h-24 bg-background/95 backdrop-blur-md border-t border-border flex items-center px-4 z-[100] shadow-2xl">
       {/* Track Info */}
       <div className="flex items-center gap-4 w-1/4 min-w-[200px]">
         <div className="relative h-14 w-14 rounded-md overflow-hidden shadow-lg border border-border">
@@ -66,7 +68,7 @@ export function MusicPlayer() {
           <Button 
             onClick={togglePlay}
             size="icon" 
-            className="h-10 w-10 rounded-full bg-foreground text-background hover:scale-105 transition-transform"
+            className="h-10 w-10 rounded-full bg-foreground text-background hover:scale-110 transition-transform shadow-md"
           >
             {isPlaying ? <Pause className="h-5 w-5 fill-current" /> : <Play className="h-5 w-5 fill-current ml-0.5" />}
           </Button>
@@ -91,15 +93,64 @@ export function MusicPlayer() {
       </div>
 
       {/* Volume/Extra */}
-      <div className="flex items-center justify-end gap-3 w-1/4 min-w-[150px]">
-        <Volume2 className="h-4 w-4 text-muted-foreground" />
-        <Slider 
-          value={[volume * 100]} 
-          onValueChange={(vals) => setVolume(vals[0] / 100)} 
-          max={100} 
-          step={1} 
-          className="w-24 cursor-pointer"
-        />
+      <div className="flex items-center justify-end gap-4 w-1/4 min-w-[200px]">
+        {/* Lyrics Trigger */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
+              <Type className="h-5 w-5" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[400px] sm:w-[540px] bg-background border-l border-border/50 p-0">
+            <div className="h-full flex flex-col">
+              <SheetHeader className="p-8 border-b border-border/30 bg-secondary/10">
+                <div className="flex items-center gap-6">
+                  <div className="relative h-20 w-20 rounded-lg overflow-hidden shadow-xl">
+                    <Image src={currentSong.coverUrl} alt={currentSong.title} fill className="object-cover" />
+                  </div>
+                  <div>
+                    <SheetTitle className="text-2xl font-headline font-bold">{currentSong.title}</SheetTitle>
+                    <p className="text-muted-foreground font-medium">{currentSong.artist}</p>
+                  </div>
+                </div>
+              </SheetHeader>
+              <ScrollArea className="flex-1 p-8">
+                <div className="max-w-md mx-auto">
+                  <h3 className="text-sm font-bold text-primary uppercase tracking-widest mb-6">Original Lyrics</h3>
+                  {currentSong.lyrics ? (
+                    <div className="space-y-6">
+                      {currentSong.lyrics.split('\n').map((line, i) => (
+                        <p key={i} className="text-xl md:text-2xl font-headline font-bold text-foreground/80 hover:text-foreground transition-colors leading-relaxed">
+                          {line || ' '}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center py-20 text-center text-muted-foreground">
+                      <Type className="h-12 w-12 mb-4 opacity-20" />
+                      <p className="text-lg">Lyrics aren't available for this track yet.</p>
+                      <p className="text-sm">Enjoy the music!</p>
+                    </div>
+                  )}
+                </div>
+              </ScrollArea>
+              <div className="p-8 bg-secondary/5 border-t border-border/30 text-center">
+                <p className="text-xs text-muted-foreground font-medium">Provided by TAC Music Official</p>
+              </div>
+            </div>
+          </SheetContent>
+        </Sheet>
+
+        <div className="flex items-center gap-2">
+          <Volume2 className="h-4 w-4 text-muted-foreground" />
+          <Slider 
+            value={[volume * 100]} 
+            onValueChange={(vals) => setVolume(vals[0] / 100)} 
+            max={100} 
+            step={1} 
+            className="w-24 cursor-pointer"
+          />
+        </div>
       </div>
     </div>
   );

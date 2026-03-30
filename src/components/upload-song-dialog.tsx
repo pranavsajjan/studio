@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useRef } from 'react';
@@ -7,7 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Sparkles, Loader2, Music, Upload, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { Sparkles, Loader2, Music, Upload, Image as ImageIcon, AlertCircle, Type } from 'lucide-react';
 import { suggestSongMetadata } from '@/ai/flows/ai-song-metadata-suggester';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +29,7 @@ export function UploadSongDialog() {
     title: '',
     artist: '',
     description: '',
+    lyrics: '',
     genre: '',
     mood: '',
     tags: [] as string[]
@@ -134,10 +134,11 @@ export function UploadSongDialog() {
         album: 'Single',
         duration: '3:30',
         coverUrl: logoPreview || `https://picsum.photos/seed/${formData.title}/400/400`,
-        audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+        audioUrl: URL.createObjectURL(audioFile),
         genre: formData.genre || 'Various',
         language: 'Various',
         isFavorite: false,
+        lyrics: formData.lyrics,
         uploadedByUser: true
       };
 
@@ -150,7 +151,7 @@ export function UploadSongDialog() {
       playSong(newSong);
       
       // Reset
-      setFormData({ title: '', artist: '', description: '', genre: '', mood: '', tags: [] });
+      setFormData({ title: '', artist: '', description: '', lyrics: '', genre: '', mood: '', tags: [] });
       setAudioFile(null);
       setLogoPreview(null);
     }, 1500);
@@ -159,40 +160,42 @@ export function UploadSongDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-primary hover:bg-primary/90 rounded-full gap-2">
-          <Upload className="h-4 w-4" /> Upload Song
+        <Button className="bg-primary hover:bg-primary/90 rounded-full gap-2 font-bold shadow-lg">
+          <Upload className="h-4 w-4" /> Upload Official Track
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[550px] bg-card border-border overflow-y-auto max-h-[90vh]">
+      <DialogContent className="sm:max-w-[600px] bg-card border-border overflow-y-auto max-h-[90vh]">
         <DialogHeader>
           <DialogTitle className="text-2xl font-headline flex items-center gap-2">
             <Music className="h-6 w-6 text-primary" />
-            Upload Your Official Track
+            Publish Your Music Worldwide
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6 pt-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-4">
               <div className="grid gap-2">
-                <Label htmlFor="file">Song File (Proper Audio Only)</Label>
-                <Input 
-                  id="file" 
-                  type="file" 
-                  accept="audio/*" 
-                  ref={fileInputRef}
-                  onChange={handleAudioChange}
-                  className="cursor-pointer" 
-                  required 
-                />
-                {audioFile && (
-                  <p className="text-xs text-primary flex items-center gap-1">
-                    <AlertCircle className="h-3 w-3" /> {audioFile.name} verified.
-                  </p>
-                )}
+                <Label htmlFor="file">Official Audio File</Label>
+                <div className="flex flex-col gap-2">
+                  <Input 
+                    id="file" 
+                    type="file" 
+                    accept="audio/*" 
+                    ref={fileInputRef}
+                    onChange={handleAudioChange}
+                    className="cursor-pointer" 
+                    required 
+                  />
+                  {audioFile && (
+                    <p className="text-xs text-primary font-bold flex items-center gap-1">
+                      <AlertCircle className="h-3 w-3" /> Audio Verified: {audioFile.name}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="grid gap-2">
-                <Label htmlFor="logo">Custom Song Logo / Cover Art</Label>
+                <Label htmlFor="logo">Song Cover Art / Logo</Label>
                 <div 
                   className="border-2 border-dashed border-border rounded-lg aspect-square flex flex-col items-center justify-center relative overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors"
                   onClick={() => logoInputRef.current?.click()}
@@ -206,7 +209,7 @@ export function UploadSongDialog() {
                     </>
                   )}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
-                    <span className="text-white text-xs font-bold">Change Logo</span>
+                    <span className="text-white text-xs font-bold">Change Image</span>
                   </div>
                 </div>
                 <input 
@@ -222,33 +225,33 @@ export function UploadSongDialog() {
 
             <div className="space-y-4">
               <div className="grid gap-2">
-                <Label htmlFor="title">Song Title</Label>
+                <Label htmlFor="title">Track Title</Label>
                 <Input 
                   id="title" 
-                  placeholder="Enter track name" 
+                  placeholder="e.g. Moonlight Sonata" 
                   value={formData.title}
                   onChange={e => setFormData({...formData, title: e.target.value})}
                   required 
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="artist">Artist Name</Label>
+                <Label htmlFor="artist">Official Artist Name</Label>
                 <Input 
                   id="artist" 
-                  placeholder="Official artist name" 
+                  placeholder="e.g. Ludwig van Beethoven" 
                   value={formData.artist}
                   onChange={e => setFormData({...formData, artist: e.target.value})}
                   required 
                 />
               </div>
               <div className="grid gap-2">
-                <Label htmlFor="desc">Description</Label>
+                <Label htmlFor="lyrics">Original Lyrics</Label>
                 <Textarea 
-                  id="desc" 
-                  placeholder="Tell us about this song..." 
-                  className="h-24"
-                  value={formData.description}
-                  onChange={e => setFormData({...formData, description: e.target.value})}
+                  id="lyrics" 
+                  placeholder="Paste the song lyrics here..." 
+                  className="h-32"
+                  value={formData.lyrics}
+                  onChange={e => setFormData({...formData, lyrics: e.target.value})}
                 />
               </div>
             </div>
@@ -258,12 +261,12 @@ export function UploadSongDialog() {
             <Button 
               type="button" 
               variant="outline" 
-              className="w-full border-primary/50 text-primary hover:bg-primary/5 gap-2"
+              className="w-full border-primary/50 text-primary hover:bg-primary/5 gap-2 font-bold"
               onClick={handleSuggest}
               disabled={isSuggesting}
             >
               {isSuggesting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              AI Customizable Design Helper
+              AI Design & Tag Helper
             </Button>
           </div>
 
@@ -290,9 +293,9 @@ export function UploadSongDialog() {
           )}
 
           <DialogFooter>
-            <Button type="submit" className="w-full bg-primary hover:bg-primary/90" disabled={isLoading}>
-              {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-              Publish Song
+            <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-lg py-6 font-bold" disabled={isLoading}>
+              {isLoading ? <Loader2 className="h-5 w-5 animate-spin mr-2" /> : <Upload className="h-5 w-5 mr-2" />}
+              Publish Track Now
             </Button>
           </DialogFooter>
         </form>
