@@ -1,3 +1,4 @@
+
 "use client";
 
 import { UploadSongDialog } from '@/components/upload-song-dialog';
@@ -6,15 +7,15 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Edit2, Trash2, Shield, User, Bell, LogOut, Download, Smartphone, CheckCircle, Infinity, CloudUpload, CloudDownload, Activity } from 'lucide-react';
+import { Edit2, Trash2, Shield, User, LogOut, Smartphone, CheckCircle, Infinity, CloudUpload, CloudDownload, Activity } from 'lucide-react';
 import { useMusic } from '@/context/MusicContext';
 import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
 
 export default function MySpacePage() {
   const { uploadedSongs } = useMusic();
 
   const handleDownloadAPK = () => {
-    // Mock download behavior for the official APK
     const link = document.createElement('a');
     link.href = '#';
     link.download = 'TACMusic_Official_Global.apk';
@@ -46,7 +47,6 @@ export default function MySpacePage() {
         </div>
       </div>
 
-      {/* APK & System Card */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 bg-primary/5 border-primary/20 shadow-lg">
           <CardContent className="p-8 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -78,7 +78,6 @@ export default function MySpacePage() {
         </Card>
       </div>
 
-      {/* Profile Banner */}
       <div className="flex flex-col md:flex-row items-center gap-8 p-10 bg-card rounded-3xl border border-border shadow-xl relative overflow-hidden">
         <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-32 -mt-32 blur-3xl" />
         <Avatar className="h-32 w-32 border-8 border-primary/10 shadow-2xl">
@@ -98,7 +97,6 @@ export default function MySpacePage() {
         </div>
       </div>
 
-      {/* Stats row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {[
           { icon: CloudUpload, title: "Push Capacity", value: "Unlimited", color: "text-primary" },
@@ -150,7 +148,7 @@ export default function MySpacePage() {
                         <TableCell className="py-6 px-8">
                           <div className="flex items-center gap-4">
                             <div className="w-12 h-12 rounded-lg overflow-hidden relative shadow-lg">
-                              <img src={song.coverUrl} alt={song.title} className="object-cover w-full h-full" />
+                              <Image src={song.coverUrl} alt={song.title} fill className="object-cover" />
                             </div>
                             <div className="flex flex-col">
                               <span className="font-bold text-lg">{song.title}</span>

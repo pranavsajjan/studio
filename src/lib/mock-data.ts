@@ -281,6 +281,7 @@ const generateArtists = () => {
   const regions = ['Global', 'India', 'Karnataka', 'Tamil Nadu', 'Latin America', 'South Korea', 'Nigeria', 'Japan', 'UK', 'USA'];
   const names = ['Star', 'Wave', 'Beat', 'Soul', 'Pulse', 'Vibe', 'Echo', 'Harmony', 'Luna', 'Neo', 'Max', 'Aria', 'Zen', 'Koda', 'Riva'];
   
+  // Deterministic generation to prevent hydration mismatch
   for (let i = 1; i <= 400; i++) {
     const region = regions[i % regions.length];
     const followerBase = ((i * 13) % 45 + 5); 

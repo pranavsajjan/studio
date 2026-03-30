@@ -1,15 +1,17 @@
+
 "use client";
 
+import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { SongCard } from '@/components/song-card';
 import { MOCK_SONGS, MOCK_ARTISTS } from '@/lib/mock-data';
-import { Heart, Music, Mic2, UserCheck, UserPlus } from 'lucide-react';
+import { Heart, Music, Mic2, UserCheck } from 'lucide-react';
 import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
 import { Button } from '@/components/ui/button';
 
-export default function LibraryPage() {
+function LibraryContent() {
   const searchParams = useSearchParams();
   const defaultTab = searchParams.get('tab') || 'songs';
   const { followedArtistIds, toggleFollowArtist } = useMusic();
@@ -117,5 +119,13 @@ export default function LibraryPage() {
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+export default function LibraryPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-64"><Music className="h-12 w-12 animate-pulse text-primary" /></div>}>
+      <LibraryContent />
+    </Suspense>
   );
 }
