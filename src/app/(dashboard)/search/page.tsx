@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -22,7 +21,8 @@ export default function SearchPage() {
       s.title.toLowerCase().includes(val.toLowerCase()) || 
       s.artist.toLowerCase().includes(val.toLowerCase()) ||
       s.language.toLowerCase().includes(val.toLowerCase()) ||
-      s.genre.toLowerCase().includes(val.toLowerCase())
+      s.genre.toLowerCase().includes(val.toLowerCase()) ||
+      s.album.toLowerCase().includes(val.toLowerCase())
     );
     setFilteredSongs(filtered);
   };
@@ -30,11 +30,12 @@ export default function SearchPage() {
   const categories = [
     { title: 'Hindi Hits', color: 'bg-orange-600', query: 'Hindi' },
     { title: 'Kannada Hits', color: 'bg-yellow-600', query: 'Kannada' },
+    { title: 'Tamil Hits', color: 'bg-teal-600', query: 'Tamil' },
+    { title: 'Malayalam', color: 'bg-emerald-600', query: 'Malayalam' },
     { title: 'Pop', color: 'bg-pink-600', query: 'Pop' },
     { title: 'Rock', color: 'bg-red-600', query: 'Rock' },
     { title: 'Electronic', color: 'bg-purple-600', query: 'Electronic' },
     { title: 'R&B', color: 'bg-blue-600', query: 'R&B' },
-    { title: 'Indie', color: 'bg-green-600', query: 'Indie' },
     { title: 'Hip-Hop', color: 'bg-indigo-600', query: 'Hip-Hop' },
   ];
 
@@ -54,7 +55,7 @@ export default function SearchPage() {
         <Input 
           value={query}
           onChange={handleSearch}
-          placeholder="Search songs, artists, or languages..." 
+          placeholder="Search 60,000+ songs, artists, or languages..." 
           className="pl-12 h-12 bg-white/10 border-none rounded-full text-lg focus-visible:ring-primary"
         />
         {query && (
@@ -85,7 +86,10 @@ export default function SearchPage() {
         </section>
       ) : (
         <section>
-          <h2 className="text-2xl font-headline font-bold mb-6">Results for "{query}"</h2>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-headline font-bold">Results for "{query}"</h2>
+            <span className="text-sm text-muted-foreground">{filteredSongs.length} matches found</span>
+          </div>
           {filteredSongs.length > 0 ? (
             <div className="music-grid">
               {filteredSongs.map((song) => (
@@ -96,7 +100,7 @@ export default function SearchPage() {
             <div className="flex flex-col items-center justify-center py-20 text-center">
               <SearchIcon className="h-16 w-16 text-muted mb-4" />
               <h3 className="text-xl font-bold">No results found for "{query}"</h3>
-              <p className="text-muted-foreground mt-2">Please check your spelling or try searching for something else.</p>
+              <p className="text-muted-foreground mt-2">Try searching for a different language or artist.</p>
             </div>
           )}
         </section>

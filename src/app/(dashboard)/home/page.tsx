@@ -1,4 +1,3 @@
-
 "use client";
 
 import { SongCard } from '@/components/song-card';
@@ -14,6 +13,7 @@ export default function HomePage() {
 
   const hindiSongs = MOCK_SONGS.filter(s => s.language === 'Hindi');
   const kannadaSongs = MOCK_SONGS.filter(s => s.language === 'Kannada');
+  const tamilSongs = MOCK_SONGS.filter(s => s.language === 'Tamil');
   const englishSongs = MOCK_SONGS.filter(s => s.language === 'English');
 
   return (
@@ -76,6 +76,20 @@ export default function HomePage() {
           </div>
           <div className="music-grid">
             {kannadaSongs.map((song) => (
+              <SongCard key={song.id} song={song} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {tamilSongs.length > 0 && (
+        <section>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Tamil Hits</h2>
+            <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
+          </div>
+          <div className="music-grid">
+            {tamilSongs.map((song) => (
               <SongCard key={song.id} song={song} />
             ))}
           </div>
