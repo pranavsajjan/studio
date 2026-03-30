@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe, Infinity } from 'lucide-react';
+import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe, Infinity, CloudUpload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function SidebarNav() {
@@ -17,7 +17,7 @@ export function SidebarNav() {
   const secondaryNav = [
     { name: 'Create Playlist', href: '#', icon: PlusSquare },
     { name: 'Liked Songs', href: '/library?tab=favorites', icon: Heart },
-    { name: 'Unlimited Uploads', href: '/settings', icon: Settings },
+    { name: 'My Space (Push/Pull)', href: '/settings', icon: CloudUpload },
   ];
 
   return (
@@ -49,7 +49,7 @@ export function SidebarNav() {
         </div>
 
         <div className="space-y-2 pt-6 border-t border-border/30">
-          <p className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">My Space</p>
+          <p className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">My Studio Space</p>
           {secondaryNav.map((item) => (
             <Link
               key={item.name}
@@ -75,7 +75,7 @@ export function SidebarNav() {
             <Infinity className="h-5 w-5 text-accent" />
           </div>
           <p className="text-xs font-black text-primary mb-2 uppercase tracking-tighter">Unlimited Global Access</p>
-          <p className="text-[10px] text-muted-foreground leading-relaxed">Streaming over 60,000+ tracks from global artists. Unlimited uploads and viewing capacity enabled.</p>
+          <p className="text-[10px] text-muted-foreground leading-relaxed">Streaming over 60,000+ tracks. Push your music to the world and pull any track for offline playback.</p>
         </div>
       </div>
     </div>
