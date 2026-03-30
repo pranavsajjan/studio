@@ -5,7 +5,7 @@ import { MOCK_SONGS, MOCK_ARTISTS } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
-import { Play, Pause } from 'lucide-react';
+import { Play, Pause, ChevronRight } from 'lucide-react';
 
 export default function HomePage() {
   const greeting = "Good evening";
@@ -17,29 +17,29 @@ export default function HomePage() {
   const englishSongs = MOCK_SONGS.filter(s => s.language === 'English');
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12 pb-10">
       <section>
-        <h1 className="text-3xl font-headline font-bold mb-6 text-foreground">{greeting}</h1>
+        <h1 className="text-4xl font-headline font-bold mb-8 text-foreground">{greeting}</h1>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {MOCK_SONGS.slice(0, 6).map((song) => {
             const isActive = currentSong?.id === song.id && isPlaying;
             return (
               <div 
                 key={song.id} 
-                className="flex items-center gap-4 bg-secondary/30 rounded-md overflow-hidden hover:bg-secondary/50 transition-colors group cursor-pointer"
+                className="flex items-center gap-4 bg-secondary/20 rounded-lg overflow-hidden hover:bg-secondary/40 transition-all group cursor-pointer border border-border/30"
                 onClick={() => playSong(song)}
               >
-                <div className="relative h-20 w-20 flex-shrink-0">
+                <div className="relative h-20 w-20 flex-shrink-0 shadow-md">
                   <Image src={song.coverUrl} alt={song.title} fill className="object-cover" />
                 </div>
-                <div className="flex flex-col truncate flex-1">
+                <div className="flex flex-col truncate flex-1 px-2">
                   <span className={`font-bold text-sm truncate ${currentSong?.id === song.id ? 'text-primary' : ''}`}>{song.title}</span>
                   <span className="text-xs text-muted-foreground">{song.artist}</span>
                 </div>
                 <div className={`pr-4 transition-opacity ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                   <Button 
                     size="icon" 
-                    className="h-10 w-10 rounded-full bg-primary shadow-lg"
+                    className="h-10 w-10 rounded-full bg-primary shadow-lg border-none"
                     onClick={(e) => {
                       e.stopPropagation();
                       isActive ? pauseSong() : playSong(song);
@@ -54,10 +54,37 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Global Artists - Showcasing the World */}
+      <section>
+        <div className="flex items-center justify-between mb-8">
+          <div className="space-y-1">
+            <h2 className="text-2xl font-headline font-bold text-foreground">Artists Worldwide</h2>
+            <p className="text-sm text-muted-foreground">The most followed artists from every corner of the globe.</p>
+          </div>
+          <Button variant="ghost" className="text-primary hover:text-primary/80 gap-1">
+            See All <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          {MOCK_ARTISTS.slice(0, 12).map((artist) => (
+            <div key={artist.id} className="flex flex-col items-center p-4 bg-secondary/10 rounded-2xl hover:bg-secondary/20 transition-all group cursor-pointer border border-transparent hover:border-border/50">
+              <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full overflow-hidden shadow-2xl mb-4 border-4 border-background group-hover:border-primary/20 transition-all">
+                <Image src={artist.imageUrl} alt={artist.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
+              </div>
+              <span className="font-headline font-bold text-foreground text-center truncate w-full">{artist.name}</span>
+              <span className="text-[10px] text-primary uppercase font-bold tracking-widest mt-1">
+                {artist.region || 'Global'}
+              </span>
+              <span className="text-xs text-muted-foreground mt-0.5">{artist.followers} followers</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {hindiSongs.length > 0 && (
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Trending in Hindi</h2>
+            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Official Hindi Tracks</h2>
             <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
           </div>
           <div className="music-grid">
@@ -71,7 +98,7 @@ export default function HomePage() {
       {kannadaSongs.length > 0 && (
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Popular Kannada Songs</h2>
+            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Kannada Originals</h2>
             <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
           </div>
           <div className="music-grid">
@@ -82,41 +109,9 @@ export default function HomePage() {
         </section>
       )}
 
-      {tamilSongs.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Tamil Hits</h2>
-            <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
-          </div>
-          <div className="music-grid">
-            {tamilSongs.map((song) => (
-              <SongCard key={song.id} song={song} />
-            ))}
-          </div>
-        </section>
-      )}
-
       <section>
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Popular Artists</h2>
-          <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {MOCK_ARTISTS.map((artist) => (
-            <div key={artist.id} className="flex flex-col items-center p-4 bg-secondary/20 rounded-xl hover:bg-secondary/40 transition-all group cursor-pointer">
-              <div className="relative h-40 w-40 rounded-full overflow-hidden shadow-xl mb-4">
-                <Image src={artist.imageUrl} alt={artist.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <span className="font-headline font-bold text-foreground text-center">{artist.name}</span>
-              <span className="text-xs text-muted-foreground">{artist.language ? `${artist.language} Artist` : 'Artist'}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">Global Hits</h2>
+          <h2 className="text-2xl font-headline font-bold text-foreground hover:underline cursor-pointer">English Hits</h2>
           <Button variant="link" className="text-muted-foreground hover:text-foreground">Show all</Button>
         </div>
         <div className="music-grid">

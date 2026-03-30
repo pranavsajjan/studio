@@ -20,6 +20,7 @@ export interface Artist {
   followers: string;
   isFavorite: boolean;
   language?: string;
+  region?: string;
 }
 
 export const MOCK_SONGS: Song[] = [
@@ -74,11 +75,48 @@ export const MOCK_SONGS: Song[] = [
     language: 'Tamil',
     isFavorite: true,
     lyrics: "Halamithi Habibo\nHalamithi Habibo\nMalama Pitha Pithadhe\nMalama Pitha Pithadhe"
+  },
+  { 
+    id: 'e2', 
+    title: 'Blinding Lights', 
+    artist: 'The Weeknd', 
+    album: 'After Hours', 
+    duration: '3:20', 
+    coverUrl: 'https://picsum.photos/seed/lights/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    genre: 'Pop', 
+    language: 'English',
+    isFavorite: false,
+    lyrics: "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love, maybe"
   }
 ];
 
 export const MOCK_ARTISTS: Artist[] = [
-  { id: 'a1', name: 'The Weeknd', imageUrl: 'https://picsum.photos/seed/a1/400/400', followers: '82M', isFavorite: true },
-  { id: 'a6', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '95M', isFavorite: true, language: 'Hindi' },
-  { id: 'a8', name: 'Anirudh Ravichander', imageUrl: 'https://picsum.photos/seed/anirudh/400/400', followers: '15M', isFavorite: true, language: 'Tamil' },
+  // Global / English
+  { id: 'a1', name: 'The Weeknd', imageUrl: 'https://picsum.photos/seed/weeknd/400/400', followers: '110M', isFavorite: true, region: 'Global' },
+  { id: 'a2', name: 'Taylor Swift', imageUrl: 'https://picsum.photos/seed/swift/400/400', followers: '105M', isFavorite: false, region: 'Global' },
+  { id: 'a3', name: 'Drake', imageUrl: 'https://picsum.photos/seed/drake/400/400', followers: '85M', isFavorite: false, region: 'Global' },
+  { id: 'a4', name: 'Ed Sheeran', imageUrl: 'https://picsum.photos/seed/sheeran/400/400', followers: '90M', isFavorite: false, region: 'Global' },
+  { id: 'a5', name: 'Justin Bieber', imageUrl: 'https://picsum.photos/seed/bieber/400/400', followers: '75M', isFavorite: false, region: 'Global' },
+  
+  // Hindi
+  { id: 'h_a1', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '98M', isFavorite: true, language: 'Hindi', region: 'India' },
+  { id: 'h_a2', name: 'Neha Kakkar', imageUrl: 'https://picsum.photos/seed/neha/400/400', followers: '72M', isFavorite: false, language: 'Hindi', region: 'India' },
+  { id: 'h_a3', name: 'Badshah', imageUrl: 'https://picsum.photos/seed/badshah/400/400', followers: '25M', isFavorite: false, language: 'Hindi', region: 'India' },
+  { id: 'h_a4', name: 'Shreya Ghoshal', imageUrl: 'https://picsum.photos/seed/shreya/400/400', followers: '40M', isFavorite: false, language: 'Hindi', region: 'India' },
+  
+  // Kannada
+  { id: 'k_a1', name: 'Vijay Prakash', imageUrl: 'https://picsum.photos/seed/vp/400/400', followers: '5M', isFavorite: true, language: 'Kannada', region: 'Karnataka' },
+  { id: 'k_a2', name: 'Sanjith Hegde', imageUrl: 'https://picsum.photos/seed/sanjith/400/400', followers: '3M', isFavorite: false, language: 'Kannada', region: 'Karnataka' },
+  { id: 'k_a3', name: 'Arjun Janya', imageUrl: 'https://picsum.photos/seed/janya/400/400', followers: '4M', isFavorite: false, language: 'Kannada', region: 'Karnataka' },
+  
+  // Tamil
+  { id: 't_a1', name: 'Anirudh Ravichander', imageUrl: 'https://picsum.photos/seed/anirudh/400/400', followers: '18M', isFavorite: true, language: 'Tamil', region: 'Tamil Nadu' },
+  { id: 't_a2', name: 'A.R. Rahman', imageUrl: 'https://picsum.photos/seed/arr/400/400', followers: '35M', isFavorite: false, language: 'Tamil', region: 'Tamil Nadu' },
+  { id: 't_a3', name: 'Sid Sriram', imageUrl: 'https://picsum.photos/seed/sid/400/400', followers: '10M', isFavorite: false, language: 'Tamil', region: 'Tamil Nadu' },
+  
+  // Other World regions
+  { id: 'w_a1', name: 'Bad Bunny', imageUrl: 'https://picsum.photos/seed/bunny/400/400', followers: '70M', isFavorite: false, region: 'Latin America' },
+  { id: 'w_a2', name: 'BTS', imageUrl: 'https://picsum.photos/seed/bts/400/400', followers: '65M', isFavorite: false, region: 'South Korea' },
+  { id: 'w_a3', name: 'Shakira', imageUrl: 'https://picsum.photos/seed/shakira/400/400', followers: '80M', isFavorite: false, region: 'Latin America' }
 ];
