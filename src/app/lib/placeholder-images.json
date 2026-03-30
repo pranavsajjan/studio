@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "music-hero-1",
+      "description": "Abstract colorful sound waves",
+      "imageUrl": "https://picsum.photos/seed/music1/800/600",
+      "imageHint": "abstract music"
+    },
+    {
+      "id": "music-hero-2",
+      "description": "Artist performing on stage",
+      "imageUrl": "https://picsum.photos/seed/music2/800/600",
+      "imageHint": "concert stage"
+    },
+    {
+      "id": "album-art-1",
+      "description": "Vibrant album cover art",
+      "imageUrl": "https://picsum.photos/seed/album1/400/400",
+      "imageHint": "album cover"
+    },
+    {
+      "id": "album-art-2",
+      "description": "Neon geometric album art",
+      "imageUrl": "https://picsum.photos/seed/album2/400/400",
+      "imageHint": "neon design"
+    },
+    {
+      "id": "album-art-3",
+      "description": "Vintage vinyl record aesthetic",
+      "imageUrl": "https://picsum.photos/seed/album3/400/400",
+      "imageHint": "vinyl record"
+    },
+    {
+      "id": "artist-profile-1",
+      "description": "Pop singer portrait",
+      "imageUrl": "https://picsum.photos/seed/artist1/400/400",
+      "imageHint": "pop singer"
+    },
+    {
+      "id": "artist-profile-2",
+      "description": "Electronic music producer",
+      "imageUrl": "https://picsum.photos/seed/artist2/400/400",
+      "imageHint": "music producer"
+    }
+  ]
+}
