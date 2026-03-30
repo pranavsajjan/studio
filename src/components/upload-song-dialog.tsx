@@ -7,16 +7,18 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, Dialog
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Plus, Sparkles, Loader2, Music } from 'lucide-react';
+import { Plus, Sparkles, Loader2, Music, Upload } from 'lucide-react';
 import { suggestSongMetadata } from '@/ai/flows/ai-song-metadata-suggester';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import { useMusic } from '@/context/MusicContext';
 
 export function UploadSongDialog() {
   const [open, setOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const { toast } = useToast();
+  const { playSong } = useMusic();
 
   const [formData, setFormData] = useState({
     title: '',
@@ -70,14 +72,32 @@ export function UploadSongDialog() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
-    // Simulate upload
+    // Simulate upload and adding to local state
     setTimeout(() => {
       setIsLoading(false);
       setOpen(false);
+      
+      const newSong = {
+        id: Math.random().toString(36).substr(2, 9),
+        title: formData.title,
+        artist: formData.artist,
+        album: 'Unknown Album',
+        duration: '3:30',
+        coverUrl: `https://picsum.photos/seed/${formData.title}/400/400`,
+        audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3', // Sample for all uploads
+        genre: formData.genre || 'Various',
+        isFavorite: false,
+        uploadedByUser: true
+      };
+
       toast({
         title: "Upload Successful",
-        description: `${formData.title} has been added to your library.`,
+        description: `${formData.title} has been added and is ready to play!`,
       });
+      
+      // Auto-play the newly uploaded song for a better user experience
+      playSong(newSong);
+      
       // Reset form
       setFormData({ title: '', artist: '', description: '', genre: '', mood: '', tags: [] });
     }, 1500);
@@ -87,7 +107,7 @@ export function UploadSongDialog() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button className="bg-primary hover:bg-primary/90 rounded-full gap-2">
-          <Plus className="h-4 w-4" /> Upload Song
+          <Upload className="h-4 w-4" /> Upload Song
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px] bg-card border-border">
@@ -99,6 +119,11 @@ export function UploadSongDialog() {
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6 pt-4">
           <div className="space-y-4">
+            <div className="grid gap-2">
+              <Label htmlFor="file">Audio File</Label>
+              <Input id="file" type="file" accept="audio/*" className="cursor-pointer" required />
+              <p className="text-[10px] text-muted-foreground">Supported formats: MP3, WAV, FLAC</p>
+            </div>
             <div className="grid gap-2">
               <Label htmlFor="title">Song Title</Label>
               <Input 

@@ -1,18 +1,33 @@
 
 "use client";
 
-import { useState } from 'react';
 import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
-import { MOCK_SONGS } from '@/lib/mock-data';
 import Image from 'next/image';
+import { useMusic } from '@/context/MusicContext';
 
 export function MusicPlayer() {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [currentSong] = useState(MOCK_SONGS[0]);
-  const [volume, setVolume] = useState([70]);
-  const [progress, setProgress] = useState([30]);
+  const { 
+    currentSong, 
+    isPlaying, 
+    togglePlay, 
+    volume, 
+    setVolume, 
+    progress, 
+    setProgress,
+    currentTime,
+    duration 
+  } = useMusic();
+
+  if (!currentSong) return null;
+
+  const formatTime = (time: number) => {
+    if (isNaN(time)) return "0:00";
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
 
   return (
     <div className="fixed bottom-0 left-0 right-0 h-24 bg-background/95 backdrop-blur-md border-t border-border flex items-center px-4 z-[100]">
@@ -49,7 +64,7 @@ export function MusicPlayer() {
             <SkipBack className="h-5 w-5 fill-current" />
           </Button>
           <Button 
-            onClick={() => setIsPlaying(!isPlaying)}
+            onClick={togglePlay}
             size="icon" 
             className="h-10 w-10 rounded-full bg-foreground text-background hover:scale-105 transition-transform"
           >
@@ -63,15 +78,15 @@ export function MusicPlayer() {
           </Button>
         </div>
         <div className="flex items-center gap-2 w-full">
-          <span className="text-[10px] text-muted-foreground w-8 text-right">1:23</span>
+          <span className="text-[10px] text-muted-foreground w-8 text-right">{formatTime(currentTime)}</span>
           <Slider 
-            value={progress} 
-            onValueChange={setProgress} 
+            value={[progress]} 
+            onValueChange={(vals) => setProgress(vals[0])} 
             max={100} 
-            step={1} 
+            step={0.1} 
             className="flex-1 cursor-pointer"
           />
-          <span className="text-[10px] text-muted-foreground w-8">4:03</span>
+          <span className="text-[10px] text-muted-foreground w-8">{formatTime(duration)}</span>
         </div>
       </div>
 
@@ -79,8 +94,8 @@ export function MusicPlayer() {
       <div className="flex items-center justify-end gap-3 w-1/4 min-w-[150px]">
         <Volume2 className="h-4 w-4 text-muted-foreground" />
         <Slider 
-          value={volume} 
-          onValueChange={setVolume} 
+          value={[volume * 100]} 
+          onValueChange={(vals) => setVolume(vals[0] / 100)} 
           max={100} 
           step={1} 
           className="w-24 cursor-pointer"
