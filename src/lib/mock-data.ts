@@ -148,11 +148,13 @@ const generateArtists = () => {
   
   for (let i = 1; i <= 400; i++) {
     const region = regions[i % regions.length];
+    // Deterministic follower count to avoid hydration errors
+    const followerBase = (i * 13) % 45 + 5; 
     extended.push({
       id: `gen_${i}`,
       name: `${names[i % names.length]} Artist ${i}`,
       imageUrl: `https://picsum.photos/seed/artist_${i}/400/400`,
-      followers: `${(Math.random() * 50).toFixed(1)}M`,
+      followers: `${followerBase.toFixed(1)}M`,
       isFavorite: false,
       region: region,
       language: region === 'India' ? 'Hindi' : region === 'Karnataka' ? 'Kannada' : region === 'Tamil Nadu' ? 'Tamil' : 'English'
