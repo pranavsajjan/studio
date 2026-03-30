@@ -20,21 +20,32 @@ export default function SearchPage() {
     }
     const filtered = MOCK_SONGS.filter(s => 
       s.title.toLowerCase().includes(val.toLowerCase()) || 
-      s.artist.toLowerCase().includes(val.toLowerCase())
+      s.artist.toLowerCase().includes(val.toLowerCase()) ||
+      s.language.toLowerCase().includes(val.toLowerCase()) ||
+      s.genre.toLowerCase().includes(val.toLowerCase())
     );
     setFilteredSongs(filtered);
   };
 
   const categories = [
-    { title: 'Pop', color: 'bg-pink-600' },
-    { title: 'Rock', color: 'bg-red-600' },
-    { title: 'Electronic', color: 'bg-purple-600' },
-    { title: 'R&B', color: 'bg-blue-600' },
-    { title: 'Indie', color: 'bg-green-600' },
-    { title: 'Hip-Hop', color: 'bg-orange-600' },
-    { title: 'Classical', color: 'bg-gray-600' },
-    { title: 'Jazz', color: 'bg-yellow-600' },
+    { title: 'Hindi Hits', color: 'bg-orange-600', query: 'Hindi' },
+    { title: 'Kannada Hits', color: 'bg-yellow-600', query: 'Kannada' },
+    { title: 'Pop', color: 'bg-pink-600', query: 'Pop' },
+    { title: 'Rock', color: 'bg-red-600', query: 'Rock' },
+    { title: 'Electronic', color: 'bg-purple-600', query: 'Electronic' },
+    { title: 'R&B', color: 'bg-blue-600', query: 'R&B' },
+    { title: 'Indie', color: 'bg-green-600', query: 'Indie' },
+    { title: 'Hip-Hop', color: 'bg-indigo-600', query: 'Hip-Hop' },
   ];
+
+  const selectCategory = (catQuery: string) => {
+    setQuery(catQuery);
+    const filtered = MOCK_SONGS.filter(s => 
+      s.language.toLowerCase().includes(catQuery.toLowerCase()) ||
+      s.genre.toLowerCase().includes(catQuery.toLowerCase())
+    );
+    setFilteredSongs(filtered);
+  };
 
   return (
     <div className="space-y-8">
@@ -43,7 +54,7 @@ export default function SearchPage() {
         <Input 
           value={query}
           onChange={handleSearch}
-          placeholder="What do you want to listen to?" 
+          placeholder="Search songs, artists, or languages..." 
           className="pl-12 h-12 bg-white/10 border-none rounded-full text-lg focus-visible:ring-primary"
         />
         {query && (
@@ -58,12 +69,13 @@ export default function SearchPage() {
 
       {!query ? (
         <section>
-          <h2 className="text-2xl font-headline font-bold mb-6">Browse all</h2>
+          <h2 className="text-2xl font-headline font-bold mb-6">Browse Worldwide</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {categories.map((cat) => (
               <div 
                 key={cat.title} 
-                className={`${cat.color} aspect-square p-4 rounded-lg relative overflow-hidden cursor-pointer hover:brightness-110 transition-all`}
+                onClick={() => selectCategory(cat.query)}
+                className={`${cat.color} aspect-square p-4 rounded-lg relative overflow-hidden cursor-pointer hover:brightness-110 transition-all shadow-lg hover:shadow-xl`}
               >
                 <span className="text-2xl font-bold font-headline">{cat.title}</span>
                 <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-white/20 rotate-[25deg] rounded-md shadow-xl" />

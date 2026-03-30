@@ -8,6 +8,7 @@ export interface Song {
   coverUrl: string;
   audioUrl: string;
   genre: string;
+  language: string;
   isFavorite: boolean;
   uploadedByUser?: boolean;
 }
@@ -18,9 +19,11 @@ export interface Artist {
   imageUrl: string;
   followers: string;
   isFavorite: boolean;
+  language?: string;
 }
 
 export const MOCK_SONGS: Song[] = [
+  // Global / English
   { 
     id: '1', 
     title: 'Midnight City', 
@@ -30,6 +33,7 @@ export const MOCK_SONGS: Song[] = [
     coverUrl: 'https://picsum.photos/seed/m83/400/400', 
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
     genre: 'Electronic', 
+    language: 'English',
     isFavorite: true 
   },
   { 
@@ -41,8 +45,60 @@ export const MOCK_SONGS: Song[] = [
     coverUrl: 'https://picsum.photos/seed/weeknd/400/400', 
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
     genre: 'Pop', 
+    language: 'English',
     isFavorite: false 
   },
+  // Hindi
+  { 
+    id: 'h1', 
+    title: 'Kesariya', 
+    artist: 'Arijit Singh', 
+    album: 'Brahmastra', 
+    duration: '4:28', 
+    coverUrl: 'https://picsum.photos/seed/kesariya/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: true 
+  },
+  { 
+    id: 'h2', 
+    title: 'Tum Hi Ho', 
+    artist: 'Arijit Singh', 
+    album: 'Aashiqui 2', 
+    duration: '4:22', 
+    coverUrl: 'https://picsum.photos/seed/tumhiho/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: false 
+  },
+  // Kannada
+  { 
+    id: 'k1', 
+    title: 'Ra Ra Rakkamma', 
+    artist: 'Nakash Aziz', 
+    album: 'Vikrant Rona', 
+    duration: '3:45', 
+    coverUrl: 'https://picsum.photos/seed/rakka/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: true 
+  },
+  { 
+    id: 'k2', 
+    title: 'Singara Siriye', 
+    artist: 'Vijay Prakash', 
+    album: 'Kantara', 
+    duration: '4:40', 
+    coverUrl: 'https://picsum.photos/seed/kantara/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: false 
+  },
+  // More Global
   { 
     id: '3', 
     title: 'Starboy', 
@@ -52,6 +108,7 @@ export const MOCK_SONGS: Song[] = [
     coverUrl: 'https://picsum.photos/seed/starboy/400/400', 
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     genre: 'R&B', 
+    language: 'English',
     isFavorite: true 
   },
   { 
@@ -63,58 +120,15 @@ export const MOCK_SONGS: Song[] = [
     coverUrl: 'https://picsum.photos/seed/glass/400/400', 
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     genre: 'Indie', 
-    isFavorite: false 
-  },
-  { 
-    id: '5', 
-    title: 'Levitating', 
-    artist: 'Dua Lipa', 
-    album: 'Future Nostalgia', 
-    duration: '3:23', 
-    coverUrl: 'https://picsum.photos/seed/dua/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
-    genre: 'Pop', 
-    isFavorite: false 
-  },
-  { 
-    id: '6', 
-    title: 'Bohemian Rhapsody', 
-    artist: 'Queen', 
-    album: 'A Night at the Opera', 
-    duration: '5:54', 
-    coverUrl: 'https://picsum.photos/seed/queen/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3',
-    genre: 'Rock', 
-    isFavorite: true 
-  },
-  { 
-    id: '7', 
-    title: 'Seven Nation Army', 
-    artist: 'The White Stripes', 
-    album: 'Elephant', 
-    duration: '3:51', 
-    coverUrl: 'https://picsum.photos/seed/stripes/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3',
-    genre: 'Rock', 
-    isFavorite: false 
-  },
-  { 
-    id: '8', 
-    title: 'Rolling in the Deep', 
-    artist: 'Adele', 
-    album: '21', 
-    duration: '3:48', 
-    coverUrl: 'https://picsum.photos/seed/adele/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-    genre: 'Soul', 
+    language: 'English',
     isFavorite: false 
   },
 ];
 
 export const MOCK_ARTISTS: Artist[] = [
   { id: 'a1', name: 'The Weeknd', imageUrl: 'https://picsum.photos/seed/a1/400/400', followers: '82M', isFavorite: true },
-  { id: 'a2', name: 'Dua Lipa', imageUrl: 'https://picsum.photos/seed/a2/400/400', followers: '45M', isFavorite: false },
+  { id: 'a6', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '95M', isFavorite: true, language: 'Hindi' },
   { id: 'a3', name: 'Queen', imageUrl: 'https://picsum.photos/seed/a3/400/400', followers: '50M', isFavorite: true },
-  { id: 'a4', name: 'Adele', imageUrl: 'https://picsum.photos/seed/a4/400/400', followers: '38M', isFavorite: false },
+  { id: 'a7', name: 'Vijay Prakash', imageUrl: 'https://picsum.photos/seed/vijay/400/400', followers: '5M', isFavorite: false, language: 'Kannada' },
   { id: 'a5', name: 'Glass Animals', imageUrl: 'https://picsum.photos/seed/a5/400/400', followers: '12M', isFavorite: false },
 ];
