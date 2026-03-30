@@ -1,8 +1,7 @@
-
 "use client";
 
 import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
-import { Song, MOCK_SONGS } from '@/lib/mock-data';
+import { Song, Artist, MOCK_SONGS, MOCK_ARTISTS } from '@/lib/mock-data';
 
 interface MusicContextType {
   currentSong: Song | null;
@@ -20,6 +19,8 @@ interface MusicContextType {
   seek: (time: number) => void;
   uploadedSongs: Song[];
   addUploadedSong: (song: Song) => void;
+  followedArtistIds: Set<string>;
+  toggleFollowArtist: (artistId: string) => void;
 }
 
 const MusicContext = createContext<MusicContextType | undefined>(undefined);
@@ -32,6 +33,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [uploadedSongs, setUploadedSongs] = useState<Song[]>([]);
+  const [followedArtistIds, setFollowedArtistIds] = useState<Set<string>>(new Set(['a1', 'h_a1', 'k_a1', 't_a1']));
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -124,6 +126,18 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     setUploadedSongs(prev => [song, ...prev]);
   };
 
+  const toggleFollowArtist = (artistId: string) => {
+    setFollowedArtistIds(prev => {
+      const next = new Set(prev);
+      if (next.has(artistId)) {
+        next.delete(artistId);
+      } else {
+        next.add(artistId);
+      }
+      return next;
+    });
+  };
+
   return (
     <MusicContext.Provider value={{
       currentSong,
@@ -140,7 +154,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       currentTime,
       seek,
       uploadedSongs,
-      addUploadedSong
+      addUploadedSong,
+      followedArtistIds,
+      toggleFollowArtist
     }}>
       {children}
     </MusicContext.Provider>

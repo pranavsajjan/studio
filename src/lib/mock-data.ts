@@ -23,6 +23,7 @@ export interface Artist {
   region?: string;
 }
 
+// Global Song List
 export const MOCK_SONGS: Song[] = [
   { 
     id: '1', 
@@ -91,32 +92,33 @@ export const MOCK_SONGS: Song[] = [
   }
 ];
 
-export const MOCK_ARTISTS: Artist[] = [
-  // Global / English
-  { id: 'a1', name: 'The Weeknd', imageUrl: 'https://picsum.photos/seed/weeknd/400/400', followers: '110M', isFavorite: true, region: 'Global' },
-  { id: 'a2', name: 'Taylor Swift', imageUrl: 'https://picsum.photos/seed/swift/400/400', followers: '105M', isFavorite: false, region: 'Global' },
-  { id: 'a3', name: 'Drake', imageUrl: 'https://picsum.photos/seed/drake/400/400', followers: '85M', isFavorite: false, region: 'Global' },
-  { id: 'a4', name: 'Ed Sheeran', imageUrl: 'https://picsum.photos/seed/sheeran/400/400', followers: '90M', isFavorite: false, region: 'Global' },
-  { id: 'a5', name: 'Justin Bieber', imageUrl: 'https://picsum.photos/seed/bieber/400/400', followers: '75M', isFavorite: false, region: 'Global' },
+// Generate a larger set of artists (400+)
+const generateArtists = () => {
+  const baseArtists: Artist[] = [
+    { id: 'a1', name: 'The Weeknd', imageUrl: 'https://picsum.photos/seed/weeknd/400/400', followers: '110M', isFavorite: true, region: 'Global' },
+    { id: 'a2', name: 'Taylor Swift', imageUrl: 'https://picsum.photos/seed/swift/400/400', followers: '105M', isFavorite: false, region: 'Global' },
+    { id: 'h_a1', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '98M', isFavorite: true, language: 'Hindi', region: 'India' },
+    { id: 'k_a1', name: 'Vijay Prakash', imageUrl: 'https://picsum.photos/seed/vp/400/400', followers: '5M', isFavorite: true, language: 'Kannada', region: 'Karnataka' },
+    { id: 't_a1', name: 'Anirudh Ravichander', imageUrl: 'https://picsum.photos/seed/anirudh/400/400', followers: '18M', isFavorite: true, language: 'Tamil', region: 'Tamil Nadu' },
+  ];
+
+  const extended: Artist[] = [...baseArtists];
+  const regions = ['Global', 'India', 'Karnataka', 'Tamil Nadu', 'Latin America', 'South Korea', 'Nigeria', 'Japan', 'UK', 'USA'];
+  const names = ['Star', 'Wave', 'Beat', 'Soul', 'Pulse', 'Vibe', 'Echo', 'Harmony', 'Luna', 'Neo', 'Max', 'Aria', 'Zen', 'Koda', 'Riva'];
   
-  // Hindi
-  { id: 'h_a1', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '98M', isFavorite: true, language: 'Hindi', region: 'India' },
-  { id: 'h_a2', name: 'Neha Kakkar', imageUrl: 'https://picsum.photos/seed/neha/400/400', followers: '72M', isFavorite: false, language: 'Hindi', region: 'India' },
-  { id: 'h_a3', name: 'Badshah', imageUrl: 'https://picsum.photos/seed/badshah/400/400', followers: '25M', isFavorite: false, language: 'Hindi', region: 'India' },
-  { id: 'h_a4', name: 'Shreya Ghoshal', imageUrl: 'https://picsum.photos/seed/shreya/400/400', followers: '40M', isFavorite: false, language: 'Hindi', region: 'India' },
-  
-  // Kannada
-  { id: 'k_a1', name: 'Vijay Prakash', imageUrl: 'https://picsum.photos/seed/vp/400/400', followers: '5M', isFavorite: true, language: 'Kannada', region: 'Karnataka' },
-  { id: 'k_a2', name: 'Sanjith Hegde', imageUrl: 'https://picsum.photos/seed/sanjith/400/400', followers: '3M', isFavorite: false, language: 'Kannada', region: 'Karnataka' },
-  { id: 'k_a3', name: 'Arjun Janya', imageUrl: 'https://picsum.photos/seed/janya/400/400', followers: '4M', isFavorite: false, language: 'Kannada', region: 'Karnataka' },
-  
-  // Tamil
-  { id: 't_a1', name: 'Anirudh Ravichander', imageUrl: 'https://picsum.photos/seed/anirudh/400/400', followers: '18M', isFavorite: true, language: 'Tamil', region: 'Tamil Nadu' },
-  { id: 't_a2', name: 'A.R. Rahman', imageUrl: 'https://picsum.photos/seed/arr/400/400', followers: '35M', isFavorite: false, language: 'Tamil', region: 'Tamil Nadu' },
-  { id: 't_a3', name: 'Sid Sriram', imageUrl: 'https://picsum.photos/seed/sid/400/400', followers: '10M', isFavorite: false, language: 'Tamil', region: 'Tamil Nadu' },
-  
-  // Other World regions
-  { id: 'w_a1', name: 'Bad Bunny', imageUrl: 'https://picsum.photos/seed/bunny/400/400', followers: '70M', isFavorite: false, region: 'Latin America' },
-  { id: 'w_a2', name: 'BTS', imageUrl: 'https://picsum.photos/seed/bts/400/400', followers: '65M', isFavorite: false, region: 'South Korea' },
-  { id: 'w_a3', name: 'Shakira', imageUrl: 'https://picsum.photos/seed/shakira/400/400', followers: '80M', isFavorite: false, region: 'Latin America' }
-];
+  for (let i = 1; i <= 400; i++) {
+    const region = regions[i % regions.length];
+    extended.push({
+      id: `gen_${i}`,
+      name: `${names[i % names.length]} Artist ${i}`,
+      imageUrl: `https://picsum.photos/seed/artist_${i}/400/400`,
+      followers: `${(Math.random() * 50).toFixed(1)}M`,
+      isFavorite: false,
+      region: region,
+      language: region === 'India' ? 'Hindi' : region === 'Karnataka' ? 'Kannada' : region === 'Tamil Nadu' ? 'Tamil' : 'English'
+    });
+  }
+  return extended;
+};
+
+export const MOCK_ARTISTS: Artist[] = generateArtists();
