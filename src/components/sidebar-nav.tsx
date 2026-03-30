@@ -2,8 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe, Infinity, CloudUpload } from 'lucide-react';
+import { Home, Search, Library, PlusSquare, Heart, Settings, Music2, Globe, Infinity, CloudUpload, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarHeader,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+} from '@/components/ui/sidebar';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -11,73 +27,152 @@ export function SidebarNav() {
   const mainNav = [
     { name: 'Home', href: '/home', icon: Home },
     { name: 'Search', href: '/search', icon: Search },
-    { name: 'Your Library', href: '/library', icon: Library },
   ];
 
-  const secondaryNav = [
-    { name: 'Create Playlist', href: '#', icon: PlusSquare },
+  const libraryNav = [
+    { name: 'Your Library', href: '/library', icon: Library },
     { name: 'Liked Songs', href: '/library?tab=favorites', icon: Heart },
+    { name: 'Create Playlist', href: '#', icon: PlusSquare },
+  ];
+
+  const mySpaceNav = [
     { name: 'My Space (Push/Pull)', href: '/settings', icon: CloudUpload },
+    { name: 'Settings', href: '/settings?tab=account', icon: Settings },
   ];
 
   return (
-    <div className="w-64 bg-black flex flex-col h-full border-r border-border/50">
-      <div className="p-8">
+    <Sidebar collapsible="icon" className="bg-black border-r border-border/50">
+      <SidebarHeader className="p-6">
         <Link href="/home" className="flex items-center gap-3">
-          <Music2 className="h-10 w-10 text-primary" />
-          <span className="text-2xl font-headline font-bold text-foreground tracking-tighter">TAC Music</span>
+          <Music2 className="h-8 w-8 text-primary shrink-0" />
+          <span className="text-xl font-headline font-bold text-foreground tracking-tighter group-data-[collapsible=icon]:hidden">
+            TAC Music
+          </span>
         </Link>
-      </div>
+      </SidebarHeader>
 
-      <nav className="flex-1 px-4 space-y-8">
-        <div className="space-y-1">
-          {mainNav.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-4 px-4 py-3 text-sm font-bold rounded-lg transition-all",
-                pathname === item.href 
-                  ? "bg-primary/10 text-primary shadow-sm" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/20"
-              )}
-            >
-              <item.icon className={cn("h-5 w-5", pathname === item.href && "text-primary")} />
-              {item.name}
-            </Link>
-          ))}
-        </div>
+      <SidebarContent className="px-2">
+        {/* Main Menu Group */}
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger className="flex w-full items-center justify-between text-[10px] font-black text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors group-data-[collapsible=icon]:hidden">
+                Main Menu
+                <ChevronRight className="h-3 w-3 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {mainNav.map((item) => (
+                    <SidebarMenuItem key={item.name}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === item.href}
+                        tooltip={item.name}
+                        className={cn(
+                          "font-bold py-6 px-4 rounded-lg",
+                          pathname === item.href ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-secondary/20 hover:text-foreground"
+                        )}
+                      >
+                        <Link href={item.href}>
+                          <item.icon className="h-5 w-5" />
+                          <span>{item.name}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
 
-        <div className="space-y-2 pt-6 border-t border-border/30">
-          <p className="px-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">My Studio Space</p>
-          {secondaryNav.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={cn(
-                "flex items-center gap-4 px-4 py-3 text-sm font-bold rounded-lg transition-all",
-                pathname === item.href 
-                  ? "bg-accent/10 text-accent shadow-sm" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-secondary/20"
-              )}
-            >
-              <item.icon className={cn("h-5 w-5", pathname === item.href && "text-accent")} />
-              {item.name}
-            </Link>
-          ))}
-        </div>
-      </nav>
+        {/* Library Group */}
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger className="flex w-full items-center justify-between text-[10px] font-black text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors group-data-[collapsible=icon]:hidden">
+                Your Library
+                <ChevronRight className="h-3 w-3 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {libraryNav.map((item) => (
+                    <SidebarMenuItem key={item.name}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === item.href}
+                        tooltip={item.name}
+                        className={cn(
+                          "font-bold py-6 px-4 rounded-lg",
+                          pathname === item.href ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-secondary/20 hover:text-foreground"
+                        )}
+                      >
+                        <Link href={item.href}>
+                          <item.icon className="h-5 w-5" />
+                          <span>{item.name}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
 
-      <div className="p-6">
-        <div className="bg-gradient-to-br from-primary/20 to-accent/10 rounded-2xl p-6 border border-primary/20 shadow-xl">
-          <div className="flex items-center gap-2 mb-3">
-            <Globe className="h-6 w-6 text-primary" />
-            <Infinity className="h-5 w-5 text-accent" />
+        {/* My Space Group */}
+        <Collapsible defaultOpen className="group/collapsible">
+          <SidebarGroup>
+            <SidebarGroupLabel asChild>
+              <CollapsibleTrigger className="flex w-full items-center justify-between text-[10px] font-black text-muted-foreground uppercase tracking-widest hover:text-foreground transition-colors group-data-[collapsible=icon]:hidden">
+                Creator Studio
+                <ChevronRight className="h-3 w-3 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              </CollapsibleTrigger>
+            </SidebarGroupLabel>
+            <CollapsibleContent>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {mySpaceNav.map((item) => (
+                    <SidebarMenuItem key={item.name}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === item.href}
+                        tooltip={item.name}
+                        className={cn(
+                          "font-bold py-6 px-4 rounded-lg",
+                          pathname === item.href ? "bg-accent/10 text-accent" : "text-muted-foreground hover:bg-secondary/20 hover:text-foreground"
+                        )}
+                      >
+                        <Link href={item.href}>
+                          <item.icon className="h-5 w-5" />
+                          <span>{item.name}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </CollapsibleContent>
+          </SidebarGroup>
+        </Collapsible>
+
+        <div className="mt-auto p-4 group-data-[collapsible=icon]:hidden">
+          <div className="bg-gradient-to-br from-primary/20 to-accent/10 rounded-2xl p-6 border border-primary/20 shadow-xl">
+            <div className="flex items-center gap-2 mb-3">
+              <Globe className="h-6 w-6 text-primary" />
+              <Infinity className="h-5 w-5 text-accent" />
+            </div>
+            <p className="text-xs font-black text-primary mb-2 uppercase tracking-tighter">Unlimited Global Access</p>
+            <p className="text-[10px] text-muted-foreground leading-relaxed">
+              Streaming 60,000+ tracks. Push your music and pull for offline play.
+            </p>
           </div>
-          <p className="text-xs font-black text-primary mb-2 uppercase tracking-tighter">Unlimited Global Access</p>
-          <p className="text-[10px] text-muted-foreground leading-relaxed">Streaming over 60,000+ tracks. Push your music to the world and pull any track for offline playback.</p>
         </div>
-      </div>
-    </div>
+      </SidebarContent>
+    </Sidebar>
   );
 }
