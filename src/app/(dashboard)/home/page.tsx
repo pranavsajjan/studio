@@ -1,3 +1,4 @@
+
 "use client";
 
 import { SongCard } from '@/components/song-card';
@@ -7,6 +8,7 @@ import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
 import { Play, Pause, ChevronRight, UserPlus, UserCheck } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 export default function HomePage() {
   const greeting = "Good evening";
@@ -28,7 +30,7 @@ export default function HomePage() {
           <Badge variant="outline" className="border-primary text-primary font-bold px-4 py-1">Official & Unlimited</Badge>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MOCK_SONGS.map((song) => {
+          {MOCK_SONGS.slice(0, 6).map((song) => {
             const isActive = currentSong?.id === song.id && isPlaying;
             return (
               <div 
@@ -80,19 +82,20 @@ export default function HomePage() {
             const isFollowing = followedArtistIds.has(artist.id);
             return (
               <div key={artist.id} className="flex flex-col items-center p-4 bg-secondary/10 rounded-2xl hover:bg-secondary/20 transition-all group cursor-pointer border border-transparent hover:border-border/50 relative">
-                <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full overflow-hidden shadow-2xl mb-4 border-4 border-background group-hover:border-primary/20 transition-all">
+                <Link href={`/artist/${artist.id}`} className="absolute inset-0 z-0" />
+                <div className="relative h-32 w-32 md:h-40 md:w-40 rounded-full overflow-hidden shadow-2xl mb-4 border-4 border-background group-hover:border-primary/20 transition-all z-10">
                   <Image src={artist.imageUrl} alt={artist.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
                 </div>
-                <span className="font-headline font-bold text-foreground text-center truncate w-full">{artist.name}</span>
-                <span className="text-[10px] text-primary uppercase font-bold tracking-widest mt-1">
+                <span className="font-headline font-bold text-foreground text-center truncate w-full z-10">{artist.name}</span>
+                <span className="text-[10px] text-primary uppercase font-bold tracking-widest mt-1 z-10">
                   {artist.region || 'Global'}
                 </span>
-                <span className="text-xs text-muted-foreground mt-0.5">{artist.followers} followers</span>
+                <span className="text-xs text-muted-foreground mt-0.5 z-10">{artist.followers} followers</span>
                 
                 <Button 
                   size="sm" 
                   variant={isFollowing ? "secondary" : "default"}
-                  className={`mt-4 w-full rounded-full h-8 text-xs font-bold gap-1 transition-all ${isFollowing ? 'bg-secondary text-primary border border-primary/20' : 'bg-primary hover:bg-primary/90'}`}
+                  className={`mt-4 w-full rounded-full h-8 text-xs font-bold gap-1 transition-all z-10 ${isFollowing ? 'bg-secondary text-primary border border-primary/20' : 'bg-primary hover:bg-primary/90'}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     toggleFollowArtist(artist.id);

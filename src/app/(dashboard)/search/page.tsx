@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -6,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { SongCard } from '@/components/song-card';
 import { MOCK_SONGS, MOCK_ARTISTS } from '@/lib/mock-data';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function SearchPage() {
   const [query, setQuery] = useState('');
@@ -95,14 +97,18 @@ export default function SearchPage() {
               <Mic2 className="h-6 w-6 text-accent" /> Featured Global Artists
             </h2>
             <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-hide">
-              {MOCK_ARTISTS.map((artist) => (
-                <div key={artist.id} className="flex-shrink-0 w-32 md:w-40 text-center space-y-2 group cursor-pointer">
+              {MOCK_ARTISTS.slice(0, 20).map((artist) => (
+                <Link 
+                  key={artist.id} 
+                  href={`/artist/${artist.id}`}
+                  className="flex-shrink-0 w-32 md:w-40 text-center space-y-2 group cursor-pointer"
+                >
                   <div className="relative aspect-square rounded-full overflow-hidden border-4 border-transparent group-hover:border-primary/40 transition-all shadow-lg">
                     <Image src={artist.imageUrl} alt={artist.name} fill className="object-cover" />
                   </div>
                   <p className="font-bold text-sm truncate">{artist.name}</p>
                   <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{artist.region}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </section>
