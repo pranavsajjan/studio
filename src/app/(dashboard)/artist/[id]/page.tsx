@@ -22,6 +22,7 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
     // Combine official mock songs with any user-uploaded songs for this artist
     const allAvailableSongs = [...MOCK_SONGS, ...uploadedSongs];
     
+    // Filter and sort A-Z
     return allAvailableSongs.filter(s => 
       s.artist.toLowerCase() === artist.name.toLowerCase() || 
       (artist.id.startsWith('gen_') && s.artist.includes(artist.name))

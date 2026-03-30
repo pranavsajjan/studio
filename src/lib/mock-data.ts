@@ -24,8 +24,9 @@ export interface Artist {
   region?: string;
 }
 
-// Global Song List
+// Global Song List - Expanded with Official Tracks
 export const MOCK_SONGS: Song[] = [
+  // English / Global Hits
   { 
     id: '1', 
     title: 'Midnight City', 
@@ -37,59 +38,7 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Electronic', 
     language: 'English',
     isFavorite: true,
-    lyrics: "Waiting in a car\nWaiting for a ride in the dark\nThe night city grows\nLook at the horizon glow\n\nWaiting in a car\nWaiting for a ride in the dark\nThe night city grows\nLook at the horizon glow"
-  },
-  { 
-    id: 'h1', 
-    title: 'Kesariya', 
-    artist: 'Arijit Singh', 
-    album: 'Brahmastra', 
-    duration: '4:28', 
-    coverUrl: 'https://picsum.photos/seed/kesariya/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
-    genre: 'Bollywood', 
-    language: 'Hindi',
-    isFavorite: true,
-    lyrics: "Mujhko itna bataaye koi\nKaise tujhse dil na lagaaye koi\nRabba ne tujhko banaane mein\nKardi hai husn ki khaali tijoriyaan"
-  },
-  { 
-    id: 'h2', 
-    title: 'Tum Hi Ho', 
-    artist: 'Arijit Singh', 
-    album: 'Aashiqui 2', 
-    duration: '4:22', 
-    coverUrl: 'https://picsum.photos/seed/tumhiho/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
-    genre: 'Bollywood', 
-    language: 'Hindi',
-    isFavorite: false,
-    lyrics: "Hum tere bin ab reh nahi sakte\nTere bina kya wajood mera"
-  },
-  { 
-    id: 'k1', 
-    title: 'Ra Ra Rakkamma', 
-    artist: 'Nakash Aziz', 
-    album: 'Vikrant Rona', 
-    duration: '3:45', 
-    coverUrl: 'https://picsum.photos/seed/rakka/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
-    genre: 'Sandalwood', 
-    language: 'Kannada',
-    isFavorite: true,
-    lyrics: "Ra Ra Rakkamma\nRa Ra Rakkamma\nEkka Sakka Ekka Sakka\nRa Ra Rakkamma"
-  },
-  { 
-    id: 't1', 
-    title: 'Arabic Kuthu', 
-    artist: 'Anirudh Ravichander', 
-    album: 'Beast', 
-    duration: '4:40', 
-    coverUrl: 'https://picsum.photos/seed/beast/400/400', 
-    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
-    genre: 'Kollywood', 
-    language: 'Tamil',
-    isFavorite: true,
-    lyrics: "Halamithi Habibo\nHalamithi Habibo\nMalama Pitha Pithadhe\nMalama Pitha Pithadhe"
+    lyrics: "Waiting in a car\nWaiting for a ride in the dark\nThe night city grows\nLook at the horizon glow..."
   },
   { 
     id: 'e2', 
@@ -102,7 +51,7 @@ export const MOCK_SONGS: Song[] = [
     genre: 'Pop', 
     language: 'English',
     isFavorite: false,
-    lyrics: "I've been tryna call\nI've been on my own for long enough\nMaybe you can show me how to love, maybe"
+    lyrics: "I've been tryna call\nI've been on my own for long enough..."
   },
   { 
     id: 'e3', 
@@ -114,8 +63,7 @@ export const MOCK_SONGS: Song[] = [
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
     genre: 'Pop', 
     language: 'English',
-    isFavorite: false,
-    lyrics: "I saw you dancing in a crowded room\nYou look so happy when I'm not with you"
+    isFavorite: false
   },
   { 
     id: 'e4', 
@@ -127,8 +75,146 @@ export const MOCK_SONGS: Song[] = [
     audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
     genre: 'Pop', 
     language: 'English',
-    isFavorite: false,
-    lyrics: "I have this thing where I get older but just never wiser\nMidnights become my afternoons"
+    isFavorite: false
+  },
+  { 
+    id: 'e5', 
+    title: 'Starboy', 
+    artist: 'The Weeknd', 
+    album: 'Starboy', 
+    duration: '3:50', 
+    coverUrl: 'https://picsum.photos/seed/starboy/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3',
+    genre: 'R&B', 
+    language: 'English',
+    isFavorite: true
+  },
+
+  // Hindi / Bollywood Official Tracks
+  { 
+    id: 'h1', 
+    title: 'Kesariya', 
+    artist: 'Arijit Singh', 
+    album: 'Brahmastra', 
+    duration: '4:28', 
+    coverUrl: 'https://picsum.photos/seed/kesariya/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: true,
+    lyrics: "Mujhko itna bataaye koi\nKaise tujhse dil na lagaaye koi\nRabba ne tujhko banaane mein..."
+  },
+  { 
+    id: 'h2', 
+    title: 'Tum Hi Ho', 
+    artist: 'Arijit Singh', 
+    album: 'Aashiqui 2', 
+    duration: '4:22', 
+    coverUrl: 'https://picsum.photos/seed/tumhiho/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-9.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: false
+  },
+  { 
+    id: 'h3', 
+    title: 'Agar Tum Saath Ho', 
+    artist: 'Arijit Singh', 
+    album: 'Tamasha', 
+    duration: '5:41', 
+    coverUrl: 'https://picsum.photos/seed/agar/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-10.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: true
+  },
+  { 
+    id: 'h4', 
+    title: 'Channa Mereya', 
+    artist: 'Arijit Singh', 
+    album: 'Ae Dil Hai Mushkil', 
+    duration: '4:49', 
+    coverUrl: 'https://picsum.photos/seed/channa/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-11.mp3',
+    genre: 'Bollywood', 
+    language: 'Hindi',
+    isFavorite: false
+  },
+
+  // Kannada Official Tracks
+  { 
+    id: 'k1', 
+    title: 'Ra Ra Rakkamma', 
+    artist: 'Nakash Aziz', 
+    album: 'Vikrant Rona', 
+    duration: '3:45', 
+    coverUrl: 'https://picsum.photos/seed/rakka/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-12.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: true
+  },
+  { 
+    id: 'k2', 
+    title: 'Belageddu', 
+    artist: 'Vijay Prakash', 
+    album: 'Kirik Party', 
+    duration: '3:50', 
+    coverUrl: 'https://picsum.photos/seed/kirik/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-13.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: true
+  },
+  { 
+    id: 'k3', 
+    title: 'Yava Mohana', 
+    artist: 'Vijay Prakash', 
+    album: 'Melodies', 
+    duration: '4:10', 
+    coverUrl: 'https://picsum.photos/seed/yava/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-14.mp3',
+    genre: 'Sandalwood', 
+    language: 'Kannada',
+    isFavorite: false
+  },
+
+  // Tamil Official Tracks
+  { 
+    id: 't1', 
+    title: 'Arabic Kuthu', 
+    artist: 'Anirudh Ravichander', 
+    album: 'Beast', 
+    duration: '4:40', 
+    coverUrl: 'https://picsum.photos/seed/beast/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3',
+    genre: 'Kollywood', 
+    language: 'Tamil',
+    isFavorite: true
+  },
+  { 
+    id: 't2', 
+    title: 'Vaathi Coming', 
+    artist: 'Anirudh Ravichander', 
+    album: 'Master', 
+    duration: '3:50', 
+    coverUrl: 'https://picsum.photos/seed/master/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3',
+    genre: 'Kollywood', 
+    language: 'Tamil',
+    isFavorite: true
+  },
+  { 
+    id: 't3', 
+    title: 'Naa Ready', 
+    artist: 'Anirudh Ravichander', 
+    album: 'Leo', 
+    duration: '4:08', 
+    coverUrl: 'https://picsum.photos/seed/leo/400/400', 
+    audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-18.mp3',
+    genre: 'Kollywood', 
+    language: 'Tamil',
+    isFavorite: false
   }
 ];
 
@@ -140,6 +226,7 @@ const generateArtists = () => {
     { id: 'h_a1', name: 'Arijit Singh', imageUrl: 'https://picsum.photos/seed/arijit/400/400', followers: '98M', isFavorite: true, language: 'Hindi', region: 'India' },
     { id: 'k_a1', name: 'Vijay Prakash', imageUrl: 'https://picsum.photos/seed/vp/400/400', followers: '5M', isFavorite: true, language: 'Kannada', region: 'Karnataka' },
     { id: 't_a1', name: 'Anirudh Ravichander', imageUrl: 'https://picsum.photos/seed/anirudh/400/400', followers: '18M', isFavorite: true, language: 'Tamil', region: 'Tamil Nadu' },
+    { id: 'm_a1', name: 'M83', imageUrl: 'https://picsum.photos/seed/m83artist/400/400', followers: '12M', isFavorite: false, region: 'Global', language: 'English' },
   ];
 
   const extended: Artist[] = [...baseArtists];
@@ -148,7 +235,6 @@ const generateArtists = () => {
   
   for (let i = 1; i <= 400; i++) {
     const region = regions[i % regions.length];
-    // Deterministic follower count to avoid hydration errors
     const followerBase = (i * 13) % 45 + 5; 
     extended.push({
       id: `gen_${i}`,

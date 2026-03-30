@@ -66,7 +66,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Global Artists - Scaled with Follow Option */}
+      {/* Global Artists */}
       <section>
         <div className="flex items-center justify-between mb-8">
           <div className="space-y-1">
