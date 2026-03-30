@@ -1,7 +1,7 @@
 
 "use client";
 
-import { use } from 'react';
+import { use, useMemo } from 'react';
 import { MOCK_ARTISTS, MOCK_SONGS } from '@/lib/mock-data';
 import { SongCard } from '@/components/song-card';
 import { Button } from '@/components/ui/button';
@@ -12,10 +12,22 @@ import { Badge } from '@/components/ui/badge';
 
 export default function ArtistProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const { followedArtistIds, toggleFollowArtist, playSong } = useMusic();
+  const { followedArtistIds, toggleFollowArtist, playSong, uploadedSongs } = useMusic();
 
   const artist = MOCK_ARTISTS.find(a => a.id === id);
   
+  const artistSongs = useMemo(() => {
+    if (!artist) return [];
+    
+    // Combine official mock songs with any user-uploaded songs for this artist
+    const allAvailableSongs = [...MOCK_SONGS, ...uploadedSongs];
+    
+    return allAvailableSongs.filter(s => 
+      s.artist.toLowerCase() === artist.name.toLowerCase() || 
+      (artist.id.startsWith('gen_') && s.artist.includes(artist.name))
+    ).sort((a, b) => a.title.localeCompare(b.title));
+  }, [artist, uploadedSongs]);
+
   if (!artist) {
     return (
       <div className="flex flex-col items-center justify-center py-32 text-center">
@@ -25,13 +37,6 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
       </div>
     );
   }
-
-  // Filter songs by this artist and sort A-Z
-  // In a real app, we would match by artist.id, but here we match by name as well
-  const artistSongs = MOCK_SONGS.filter(s => 
-    s.artist.toLowerCase() === artist.name.toLowerCase() || 
-    (artist.id.startsWith('gen_') && s.artist.includes(artist.name))
-  ).sort((a, b) => a.title.localeCompare(b.title));
 
   const isFollowing = followedArtistIds.has(artist.id);
 
@@ -87,11 +92,11 @@ export default function ArtistProfilePage({ params }: { params: Promise<{ id: st
       <section className="pt-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-3xl font-headline font-bold">Discography</h2>
-            <p className="text-muted-foreground">Every track released by {artist.name}, ordered A-Z.</p>
+            <h2 className="text-3xl font-headline font-bold">Discography (A-Z)</h2>
+            <p className="text-muted-foreground">Every track released by {artist.name}, ordered alphabetically.</p>
           </div>
           <Badge variant="outline" className="text-primary border-primary">
-            {artistSongs.length} Official Tracks
+            {artistSongs.length} Tracks
           </Badge>
         </div>
 

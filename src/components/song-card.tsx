@@ -3,9 +3,10 @@
 
 import { Play, Pause, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Song } from '@/lib/mock-data';
+import { Song, MOCK_ARTISTS } from '@/lib/mock-data';
 import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
+import Link from 'next/link';
 
 interface SongCardProps {
   song: Song;
@@ -16,6 +17,10 @@ export function SongCard({ song }: SongCardProps) {
   
   const isCurrent = currentSong?.id === song.id;
   const isActive = isCurrent && isPlaying;
+
+  // Find artist ID to link to their profile
+  const artistData = MOCK_ARTISTS.find(a => a.name.toLowerCase() === song.artist.toLowerCase());
+  const artistId = artistData?.id;
 
   const handlePlayClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -50,7 +55,17 @@ export function SongCard({ song }: SongCardProps) {
       </div>
       <div className="flex flex-col">
         <span className={`font-headline font-bold truncate ${isCurrent ? 'text-primary' : 'text-foreground'}`}>{song.title}</span>
-        <span className="text-sm text-muted-foreground truncate">{song.artist}</span>
+        {artistId ? (
+          <Link 
+            href={`/artist/${artistId}`}
+            onClick={(e) => e.stopPropagation()}
+            className="text-sm text-muted-foreground truncate hover:underline hover:text-foreground transition-colors"
+          >
+            {song.artist}
+          </Link>
+        ) : (
+          <span className="text-sm text-muted-foreground truncate">{song.artist}</span>
+        )}
       </div>
       <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity">
         <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full bg-black/60 text-white hover:text-primary">

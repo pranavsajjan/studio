@@ -1,13 +1,15 @@
+
 "use client";
 
-import { useState } from 'react';
-import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart, Type, X } from 'lucide-react';
+import { Play, SkipBack, SkipForward, Repeat, Shuffle, Volume2, Pause, Heart, Type } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import Image from 'next/image';
 import { useMusic } from '@/context/MusicContext';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { MOCK_ARTISTS } from '@/lib/mock-data';
+import Link from 'next/link';
 
 export function MusicPlayer() {
   const { 
@@ -23,6 +25,9 @@ export function MusicPlayer() {
   } = useMusic();
 
   if (!currentSong) return null;
+
+  const artistData = MOCK_ARTISTS.find(a => a.name.toLowerCase() === currentSong.artist.toLowerCase());
+  const artistId = artistData?.id;
 
   const formatTime = (time: number) => {
     if (isNaN(time)) return "0:00";
@@ -47,9 +52,18 @@ export function MusicPlayer() {
           <span className="text-sm font-bold text-foreground hover:underline cursor-pointer truncate">
             {currentSong.title}
           </span>
-          <span className="text-xs text-muted-foreground hover:text-foreground cursor-pointer truncate">
-            {currentSong.artist}
-          </span>
+          {artistId ? (
+            <Link 
+              href={`/artist/${artistId}`}
+              className="text-xs text-muted-foreground hover:text-primary hover:underline transition-colors truncate"
+            >
+              {currentSong.artist}
+            </Link>
+          ) : (
+            <span className="text-xs text-muted-foreground truncate">
+              {currentSong.artist}
+            </span>
+          )}
         </div>
         <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
           <Heart className={`h-4 w-4 ${currentSong.isFavorite ? 'fill-primary text-primary' : ''}`} />
@@ -94,7 +108,6 @@ export function MusicPlayer() {
 
       {/* Volume/Extra */}
       <div className="flex items-center justify-end gap-4 w-1/4 min-w-[200px]">
-        {/* Lyrics Trigger */}
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-primary">
